@@ -6,7 +6,7 @@ A Laravel application for reviewing and cleaning student masterlist workbooks. U
 
 Install Git, PHP 8.3 or newer with `pdo_mysql` and the extensions required by Composer, Composer, Node.js 22.12 or newer, and XAMPP for MySQL. Apache is optional. If XAMPP bundles PHP 8.2, install a separate PHP 8.3+ runtime and put it first on PATH or pass its path to the setup script.
 
-1. Accept the GitHub collaborator invitation and authenticate as the GitHub account that has access to the private repository. Open PowerShell and clone the project.
+1. Open PowerShell and clone the public repository.
 
    ```powershell
    git clone https://github.com/codewithjenah/Data-Cleaning.git
