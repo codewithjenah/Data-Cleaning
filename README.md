@@ -1,38 +1,55 @@
 # Student Masterlist Validation
 
-A Laravel application for reviewing and cleaning student masterlist workbooks. Uploads are processed by the application; the original upload is stored unchanged in private storage.
+Review and clean student masterlists before exporting them. Upload an Excel workbook, fix flagged entries, and download the validated workbook. The app keeps the original upload in private storage.
 
 ## Run locally with XAMPP on Windows
 
-Install Git, PHP 8.3 or newer with `pdo_mysql` and the extensions required by Composer, Composer, Node.js 22.12 or newer, and XAMPP for MySQL. Apache is optional. If XAMPP bundles PHP 8.2, install a separate PHP 8.3+ runtime and put it first on PATH or pass its path to the setup script.
+### What you need
 
-1. Open PowerShell and clone the public repository.
+- Git and Composer
+- PHP 8.3 or newer with `pdo_mysql` and the extensions required by Composer
+- Node.js 22.12 or newer
+- XAMPP for MySQL. The project launcher starts its own local web server, so Apache is optional.
+
+### First-time setup
+
+1. In the **XAMPP Control Panel**, click **Start** next to **MySQL**.
+2. Open PowerShell and download the project.
 
    ```powershell
    git clone https://github.com/codewithjenah/Data-Cleaning.git
    cd Data-Cleaning
    ```
 
-2. Start **MySQL** in the XAMPP Control Panel. Run the setup script, then start the app.
+3. Run the installer.
 
    ```powershell
    .\setup-xampp.ps1
-   .\setup-xampp.ps1 -Start
    ```
 
-   Enter the local MySQL administrator password when prompted during setup. Press Enter if it is blank. The script defaults to `root` on `127.0.0.1:3306`. Use `-Admin` or `-Port` if your MySQL settings differ. If the script cannot find PHP 8.3+, pass `-PhpPath 'C:\php83\php.exe'` to both commands with your actual PHP path. If PowerShell blocks scripts, use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup-xampp.ps1` for setup and repeat with `-Start` to launch.
+   When prompted, enter your local MySQL administrator password. Press **Enter** if it is blank. The installer uses `root` on port `3306` by default. It installs dependencies, creates the database and its local app user, generates app settings in `.env`, and builds the frontend.
 
-3. Open [http://127.0.0.1:8000](http://127.0.0.1:8000). On a fresh database, choose **Create an account** and register the first administrator. Leave the server running and open a second PowerShell window in the project folder to approve and promote that account.
+A new installation starts with an empty app database and no uploaded workbooks. If you have a trusted account backup, run `.\setup-xampp.ps1 -ImportAccounts` in step 3. See [Transfer accounts](#transfer-accounts) for details.
 
-   ```powershell
-   php artisan app:make-admin your-email@example.com
-   ```
+### Open the app
 
-   Replace the email with the one you registered. Use the full path to PHP 8.3+ if `php -v` shows PHP 8.2. Sign in with that account to approve additional staff accounts.
+Make sure **MySQL** is running in XAMPP. From the project folder, run this whenever you want to open the app.
 
-For a fresh install with a trusted account backup, use `.\setup-xampp.ps1 -ImportAccounts` in step 2. A fresh clone starts without local accounts, student workbooks, or the HEI lookup workbook. See [Transfer accounts](#transfer-accounts) to restore accounts and [Workbook workflow](#workbook-workflow) to supply the HEI lookup file.
+```powershell
+.\setup-xampp.ps1 -Start
+```
 
-Setup downloads dependencies, creates datacleaning and its local datacleaning_app user, saves a random DB password in .env, generates a missing APP_KEY, runs migrations and builds assets. It preserves an existing key and reuses the configured DB password on repeat runs. Back up existing installations before switching. Never commit .env. On later launches start XAMPP MySQL and run only `.\setup-xampp.ps1 -Start`. Open http://127.0.0.1:8000. To use another port, run `.\setup-xampp.ps1 -Start -WebPort 8001` and open http://127.0.0.1:8001. The launcher enables PHP OPcache when available for this server only. Restart the server after editing .env.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser. Keep PowerShell open while you use the app. Press **Ctrl+C** to stop the web server.
+
+### Set up the first administrator
+
+If you started with an empty database, click **Create an account** in the app and register. With the web server still running, open a second PowerShell window in the project folder and run the following with the email you registered.
+
+```powershell
+php artisan app:make-admin your-email@example.com
+```
+
+You can now sign in and approve other staff accounts. If you restored an administrator account from a backup, sign in with that account.
 
 ### Transfer accounts
 
@@ -49,17 +66,20 @@ Restore requires an empty users table. It preserves passwords, roles, approvals 
 
 ### Troubleshooting
 
-- For connection errors verify XAMPP MySQL is running and the port matches. For an existing database user restore its matching local .env. Setup does not reset existing passwords.
+- **MySQL connection error.** Check that MySQL is running in XAMPP. If you use a different port or administrator account, pass `-Port` or `-Admin` to the installer. For an existing database user, restore the matching local `.env` to keep using its password.
+- **PowerShell blocks the script.** Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup-xampp.ps1` for installation. Add `-Start` to that command to launch the app.
+- **PHP 8.2 shows up in your terminal.** Install PHP 8.3+ separately. The script tries to find a compatible version. If needed, add `-PhpPath 'C:\php83\php.exe'` to the install and launch commands, using your actual path. For Artisan commands, put PHP 8.3+ first on PATH or invoke its executable by full path. Automated tests use in-memory SQLite and require `pdo_sqlite`.
+- **Port 8000 is busy.** Run `.\setup-xampp.ps1 -Start -WebPort 8001` and open [http://127.0.0.1:8001](http://127.0.0.1:8001).
 - If setup warns about anonymous grants, ask the local administrator to review public test database permissions. The installer grants rights on datacleaning only and leaves other applications' grants untouched.
-- If PHP defaults to XAMPP 8.2 use the installer’s PHP detection or pass -PhpPath. For standalone Artisan commands use the full path to PHP 8.3+. Automated tests require pdo_sqlite and use in-memory SQLite.
 - If migration or build fails, correct the reported error and rerun setup. Never run migrate:fresh on an existing installation.
 
+Back up existing installations before switching. The installer preserves the app key and reuses the configured database password on repeat runs. Keep `.env` private and restart the web server after editing it.
 
 For workbook uploads up to 20 MB, set `upload_max_filesize = 20M` and `post_max_size = 24M` in the PHP configuration used by the web server, then restart the server.
 
 ## Staff access
 
-The root page is a public introduction. **Create an account** submits a staff access request. An administrator must approve the account before the staff member can sign in and access workbook pages. To bootstrap the first administrator, register their account and run `php artisan app:make-admin their-email@example.com`.
+From the home page, choose **Create an account** to request staff access. An administrator must approve the account before you can sign in and work with student workbooks.
 
 Passwords are stored as one-way hashes, not reversible encrypted text. Signed-in users can upload a private JPG, PNG, or WebP profile image up to 2 MB from **Profile**.
 
