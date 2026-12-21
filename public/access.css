@@ -1,0 +1,169 @@
+.access {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 49% 1fr;
+    grid-template-rows: auto 1fr;
+    min-height: 100svh;
+    background: linear-gradient(155deg,#081e55,#124bb3 54%,#77beff) left / 49% 100% no-repeat white;
+    font: 15px/1.5 "Segoe UI", sans-serif;
+    color: #102142;
+}
+.access header, .access aside > div {padding: clamp(32px,5vw,90px) 0 0 12%}
+.access header a {display:inline-flex; align-items:center; gap:14px; color:white; font-size:21px; font-weight:700; letter-spacing:.04em}
+.access header img {border-radius:50%; background:white}
+.access header small {display:block; font-size:14px; letter-spacing:0; font-weight:400; color:#dbeaff}
+.access aside {grid-area:2/1; display:flex; flex-direction:column; justify-content:space-between; color:white; overflow:hidden}
+.access aside p {display:flex; align-items:center; gap:12px; font-size:clamp(11px,.94vw,17px); font-weight:600; letter-spacing:.095em; text-transform:uppercase}
+.access aside p::before {content:""; width:30px; height:3px; background:#ffd266}
+.access h2 {margin:22px 0 0; font-size:4.3vw; line-height:1.08; font-weight:700; letter-spacing:-.052em; color:#ffda71; max-width:9em}
+.access h2::first-line {color:white}
+.access .regional-office {display:block; width:100%; height:auto; stroke:none; fill:initial; margin-top:auto}
+.access main {grid-area:1/2/3; display:grid; place-items:center; padding:48px 8%}
+.access section {width:100%; max-width:420px}
+.access h1 {font-size:clamp(32px,3vw,44px); font-weight:700; letter-spacing:-.045em; line-height:1.16}
+.access h1 + p {margin-top:12px; color:#576885; font-size:16px}
+.access form {display:grid; gap:20px; margin-top:32px}
+.access label {font-size:14px; font-weight:600}
+.access .entry {display:flex; align-items:center; border:1px solid #ced7e5; border-radius:11px; padding-left:15px; margin-top:7px; color:#677991; box-shadow:0 2px 4px #173c7406}
+.access .entry:focus-within {border-color:#205de7; box-shadow:0 0 0 4px #205de716}
+.access svg {width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none}
+.access .entry input {min-width:0; flex:1; background:transparent; padding:0 12px; height:50px; outline:none; color:#122544; font-size:16px}
+.access input::placeholder {color:#77859b; font-size:15px}
+.access button {cursor:pointer; display:flex; justify-content:center; align-items:center; padding:14px}
+.access button:hover {color:#1352ce}
+.access .options, .access .options label {display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.access .options {justify-content:space-between; font-size:14px}
+.access .options label {font-weight:400; cursor:pointer}
+.access input[type=checkbox] {accent-color:#1455cf; width:16px; height:16px}
+.access main a {color:#134fc6; font-weight:600}
+.access main a:hover {text-decoration:underline}
+.access button[type=submit] {margin-top:6px; background:#1554d1; border-radius:11px; font-size:16px; font-weight:600; color:white; gap:12px; box-shadow:0 6px 16px #1554d125}
+.access button[type=submit]:hover {background:#103fa8}
+.access footer {margin-top:30px; padding-top:24px; border-top:1px solid #e5eaf2; text-align:center; color:#576885; font-size:14px}
+.access form small {display:block; color:#576885; margin-top:6px}
+.access [role] {padding:12px 16px; margin-top:20px; border-radius:10px; background:#e7faf1; color:#126844; font-size:14px}
+.access [role=alert] {background:#fff1f1; color:#a11b32}
+@media(max-width:850px) {
+    .access {display:block; background:white}
+    .access header {padding:25px 6%; background:linear-gradient(115deg,#081e55,#1554be)}
+    .access header img {width:46px}
+    .access header a {font-size:18px}
+    .access header small {font-size:12px}
+    .access aside {display:none}
+    .access main {padding:44px 6%}
+}
+
+/* Sign in */
+.signin .emblem {
+    display:grid;
+    place-items:center;
+    width:58px;
+    height:58px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#347fff,#1043b6);
+    color:white;
+    box-shadow:0 9px 22px #1454cc30, inset 0 1px 2px #ffffff66;
+    margin-bottom:24px;
+}
+.signin .emblem svg {width:32px; height:32px}
+.signin h1 span {color:#2466ef}
+.access button[type=submit] {background:linear-gradient(110deg,#216aea,#1446bf)}
+.access button[type=submit] svg {transition:transform .2s}
+.access button[type=submit]:hover svg {transform:translateX(4px)}
+@media(min-width:851px) {
+    .signin {
+        grid-template-columns:52% 1fr;
+        background:
+            repeating-radial-gradient(circle at 0 100%,transparent 0 79px,#ffffff0b 80px 81px) left / 52% 100% no-repeat,
+            linear-gradient(154deg,#071b50,#134cba 55%,#70bcff) left / 52% 100% no-repeat,
+            radial-gradient(ellipse at right top,#ebf3ff,white 46%);
+    }
+    .signin header, .signin aside > div {padding:clamp(30px,6vh,80px) 0 0 10%}
+    .signin aside .regional-office {flex-shrink:0}
+    .signin h2 {font-size:min(4.65vw,8vh); margin-bottom:12px}
+}
+
+/* Staff registration */
+.signup {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:36px 20px;
+    background:
+        repeating-radial-gradient(ellipse at 10% -135%,transparent 0 27px,#ffffff12 28px 29px) top / 100% 42% no-repeat,
+        linear-gradient(115deg,#081e55,#1659cd) top / 100% 42% no-repeat,
+        radial-gradient(#d5e3f8 1px, transparent 1px) center / 20px 20px #eff5ff;
+}
+.signup header {padding:0; margin-bottom:26px}
+.signup main {
+    display:block;
+    width:min(100%,780px);
+    padding:0;
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 22px 58px #0c306622,0 3px 8px #0c30660c;
+}
+.signup section {max-width:none; padding:0 44px 28px}
+.signup .intro {
+    position:relative; background:linear-gradient(110deg,white,#e4efff);
+    margin:0 -44px;
+    padding:32px 241px 30px 44px;
+    border-bottom:1px solid #e0eaf8;
+}
+.signup strong {font-size:12px; color:#1455cc; text-transform:uppercase; letter-spacing:.14em}
+.signup h1 {font-size:36px; margin-top:6px}
+.signup h1 + p {font-size:15px; margin-top:8px}
+.signup form {grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 24px; margin-top:26px}
+.signup form > * {min-width:0}
+.signup form small, .signup .approval, .signup button[type=submit] {grid-column:1/-1}
+.signup form small {margin-top:-10px; font-size:13px}
+.signup .approval {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:13px 16px;
+    color:#304972;
+    background:#eff6ff;
+    border-radius:10px;
+    font-size:14px;
+}
+.signup .approval svg {color:#1554cf}
+.signup footer {border:0; margin-top:20px; padding:0}
+.signup .motto {margin-top:24px; color:#536a90; font-size:14px; font-weight:600}
+@media(max-width:700px) {
+    .signup {padding:24px 14px}
+    .signup header {background:none; margin-bottom:20px}
+    .signup section {padding:0 20px 24px}
+    .signup .intro {margin:0 -20px; padding:22px 20px; padding-top:25px}
+    .signup h1 {font-size:27px; margin-top:10px}
+    .signup form {grid-template-columns:1fr; margin-top:20px; gap:16px}
+    .signup .entry input {height:46px}
+}
+
+.signup .office-detail {
+    position:absolute;
+    right:24px;
+    bottom:0;
+    width:205px;
+    overflow:hidden;
+    border-radius:110px 110px 0 0;
+    background:linear-gradient(#629dfa,#cae9ff);
+}
+.signup .office-detail .regional-office {width:125%; margin:18px 0 0 -12%}
+@media(max-width:700px) {
+    .signup .office-detail {display:none}
+    .signin header {
+        background:linear-gradient(110deg,#081e55,#1554be);
+    }
+    .signin aside {display:block; height:38vw; position:relative; background:linear-gradient(#1554be,#74cafa)}
+    .signin aside > div {display:none}
+    .signin aside .regional-office {position:absolute; bottom:-6vw; width:100%}
+    .signin main {padding-top:28px}
+    .signin .emblem {display:none}
+}
+@media(min-width:701px) and (max-width:850px) {
+    .signup .intro {padding-right:228px}
+}
+
